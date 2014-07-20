@@ -4,6 +4,11 @@
 
 * [[How-To-Use]]
   * [[notify]]
+    * [[iOS & Mac required parameters|notify#ios-and-mac]]
+    * [[iOS & Mac optional parameters|notify#ios-and-mac-1]]
+    * [[Safari required parameters|notify#safari]]
+    * [[Safari optional parameters|notify#safari-1]]
+    * [[Examples|notify#examples]]
   * [[register]]
     * [[Required parameters|register#required-parameters]]
     * [[Optional parameters|register#optional-parameters]]
