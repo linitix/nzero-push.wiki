@@ -6,13 +6,15 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 
 | name | type | description |
 |------|------|-------------|
-|
+| device_tokens | Array | An array of device tokens to notify |
 
 ### Safari
 
 | name | type | description |
 |------|------|-------------|
-|
+| device_tokens | Array | An array of device tokens to notify |
+| title | String | The text of the notification to be displayed |
+| body | String | The body of the notification |
 
 ## Optional parameters
 
@@ -20,7 +22,22 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 
 | name | type | description |
 |------|------|-------------|
-|
+| alert | String / JSON | The text of the notification to be displayed. If you want to customize the notification, you may pass extended arguments as <a href="#alert_json">Alert JSON</a> |
+| sound | String | A sound to play along with the notification |
+| badge | Integer / String | The number to display on the app's icon badge. badge can also auto-increment or auto-decrement by passing "+1" or "-1" respectively. |
+| expiry | Integer | A UNIX epoch date expressed in seconds (UTC) that identifies when the notification is no longer valid and can be discarded. |
+| info | String | A JSON dictionary of extra data to send with the notification |
+| content_available | Boolean | The presence of this parameter will cause the notification to include the `content_available` key in it's aps payload. The only valid truthy value is 'true'. This is used to implement background fetch. |
+
+#### <a id="alert_json">Alert JSON</a>
+
+| name | type | description |
+|------|------|-------------|
+| body | String | The text of the alert message. |
+| action-loc-key | String | If a string is specified, the system displays an alert with two buttons, whose behavior is described in Table 3-1. The string is used as a key to get a localized string in the current localization to use for the right button’s title instead of “View”. See “[Localized Formatted Strings](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/ApplePushService.html#//apple_ref/doc/uid/TP40008194-CH100-SW21)” for more information.
+| loc-key | String | A key to an alert-message string in a `Localizable.strings` file for the current localization (which is set by the user’s language preference). The key string can be formatted with %@ and % n $@ specifiers to take the variables specified in loc-args. See “[Localized Formatted Strings](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/ApplePushService.html#//apple_ref/doc/uid/TP40008194-CH100-SW21)” for more information.
+| loc-args | Array | Variable string values to appear in place of the format specifiers in loc-key. See “[Localized Formatted Strings](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/ApplePushService.html#//apple_ref/doc/uid/TP40008194-CH100-SW21)” for more information.
+| launch-image | String | The filename of an image file in the application bundle; it may include the extension or omit it. The image is used as the launch image when users tap the action button or move the action slider. If this property is not specified, the system either uses the previous snapshot,uses the image identified by the `UILaunchImageFile` key in the application's `Info.plist` file, or falls back to `Default.png`.
 
 ### Safari
 
