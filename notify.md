@@ -43,7 +43,9 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 
 | name | type | description |
 |------|------|-------------|
-|
+| url_args | Array | Array of values to substitute placeholders of `urlFormatString` defined in `website.json`.
+| label | String | The label of the action button, if the user sets the notifications to appear as alerts. This label should be succinct, such as “Details” or “Read more”. If omitted, the default value is “Show”.
+| expiry | Integer | A UNIX epoch date expressed in seconds (UTC) that identifies when the notification is no longer valid and can be discarded.
 
 ## Examples
 
