@@ -6,11 +6,15 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 |------|------|-------------|
 | device_token | String / Array | Device(s) token to register. |
 
+**Possible values** : `device-token` or `[ "device-token-1", "device-token-2" ]`
+
 ## Optional parameters
 
 | name | type | description |
 |------|------|-------------|
 | channel | String / Array | Channel(s) to which device(s) should be subscribed. |
+
+**Possible values** : `channel` or `[ "channel-1", "channel-2" ]`
 
 ## Examples
 
