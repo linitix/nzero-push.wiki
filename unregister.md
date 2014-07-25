@@ -1,0 +1,1 @@
+For more information about the [API](https://zeropush.com/documentation/api_reference#unregister).
