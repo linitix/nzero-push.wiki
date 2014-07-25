@@ -17,9 +17,27 @@ var zeroPush = new ZeroPush("your-auth-token");
 ###### One device token
 
 ```javascript
+var deviceToken = "token";
+
+zeroPush.register(
+    deviceToken,
+    function(err) {
+        if (err) return console.error(err);
+        console.log("Device token " + deviceToken + " unregistered");
+    }
+);
 ```
 
 ###### Multiple device tokens
 
 ```javascript
+var devicesToken = [ "token1", "token2", "token3" ];
+
+zeroPush.unregister(
+    devicesToken,
+    function (err) {
+        if (err) return console.error(err);
+        console.log("Devices token " + devicesToken.join(" / ") + " unregistered");
+    }
+);
 ```
