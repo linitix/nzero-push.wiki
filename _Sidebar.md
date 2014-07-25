@@ -13,3 +13,6 @@
     * [[Required parameters|register#required-parameters]]
     * [[Optional parameters|register#optional-parameters]]
     * [[Examples|register#examples]]
+  * [[unregister]]
+    * [[Required parameters|unregister#required-parameters]]
+    * [[Examples|unregister#examples]]
