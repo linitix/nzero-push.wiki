@@ -21,9 +21,10 @@ var deviceToken = "token";
 
 zeroPush.register(
     deviceToken,
-    function(err) {
+    function(err, response) {
         if (err) return console.error(err);
         console.log("Device token " + deviceToken + " unregistered");
+        console.log(response);
     }
 );
 ```
@@ -35,9 +36,10 @@ var devicesToken = [ "token1", "token2", "token3" ];
 
 zeroPush.unregister(
     devicesToken,
-    function (err) {
+    function (err, response) {
         if (err) return console.error(err);
         console.log("Devices token " + devicesToken.join(" / ") + " unregistered");
+        console.log(response);
     }
 );
 ```
