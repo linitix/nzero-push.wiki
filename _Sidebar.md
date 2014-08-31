@@ -27,3 +27,8 @@
   * [[unsubscribe]]
     * [[Required parameters|unsubscribe#required-parameters]]
     * [[Examples|unsubscribe#examples]]
+  * [[broadcast]]
+    * [[iOS & Mac optional parameters|broadcast#ios-and-mac-1]]
+    * [[Safari required parameters|broadcast#safari]]
+    * [[Safari optional parameters|broadcast#safari-1]]
+    * [[Examples|broadcast#examples]]
