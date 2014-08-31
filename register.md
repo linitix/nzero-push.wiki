@@ -31,9 +31,10 @@ var deviceToken = "token";
 
 zeroPush.register(
     deviceToken,
-    function(err) {
+    function(err, response) {
         if (err) return console.error(err);
         console.log("Device token " + deviceToken + " registered");
+        console.log(response);
     }
 );
 ```
@@ -47,9 +48,10 @@ var channel = "channel";
 zeroPush.register(
     deviceToken,
     channel,
-    function(err) {
+    function(err, response) {
         if (err) return console.error(err);
         console.log("Device token " + deviceToken + " registered on " + channel);
+        console.log(response);
     }
 );
 ```
@@ -63,9 +65,10 @@ var channels = [ "channel1", "channel2" ];
 zeroPush.register(
     deviceToken,
     channels,
-    function (err) {
+    function (err, response) {
         if (err) return console.error(err);
         console.log("Device token " + deviceToken + " registered on " + channels.join(" / "));
+        console.log(response);
     }
 );
 ```
@@ -76,9 +79,10 @@ var devicesToken = [ "token1", "token2", "token3" ];
 
 zeroPush.register(
     devicesToken,
-    function (err) {
+    function (err, response) {
         if (err) return console.error(err);
         console.log("Devices token " + devicesToken.join(" / ") + " registered");
+        console.log(response);
     }
 );
 ```
@@ -92,9 +96,10 @@ var channel = "channel";
 zeroPush.register(
     devicesToken,
     channel,
-    function (err) {
+    function (err, response) {
         if (err) return console.error(err);
         console.log("Devices token " + devicesToken.join(" / ") + " registered on " + channel);
+        console.log(response);
     }
 );
 ```
@@ -108,9 +113,10 @@ var channels = [ "channel1", "channel2" ];
 zeroPush.register(
     devicesToken,
     channels,
-    function (err) {
+    function (err, response) {
         if (err) return console.error(err);
         console.log("Devices token " + devicesToken.join(" / ") + " registered on " + channels.join(" / "));
+        console.log(response);
     }
 );
 ```
