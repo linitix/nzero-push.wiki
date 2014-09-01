@@ -18,10 +18,13 @@ var zeroPush = new ZeroPush("your-auth-token");
 ###### One device token
 
 ```javascript
-var deviceToken = "token";
+var requiredParams = {
+    device_token: "token",
+    badge: 1
+};
 
 zeroPush.setBadge(
-    deviceToken,
+    requiredParams,
     function(err, response) {
         if (err) return console.error(err);
         console.log(response);
@@ -32,10 +35,13 @@ zeroPush.setBadge(
 ###### Multiple device tokens
 
 ```javascript
-var devicesToken = [ "token1", "token2", "token3" ];
+var requiredParams = {
+    device_token: [ "token1", "token2", "token3" ],
+    badge: 1
+};
 
 zeroPush.setBadge(
-    devicesToken,
+    requiredParams,
     function (err, response) {
         if (err) return console.error(err);
         console.log(response);
