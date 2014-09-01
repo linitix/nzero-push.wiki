@@ -6,6 +6,8 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 |------|------|-------------|
 | device_tokens | String / Array | Device token(s) to unregister. |
 
+**Possible values** : `device-token` or `[ "device-token-1", "device-token-2" ]`
+
 ## Examples
 
 ```javascript
