@@ -10,8 +10,10 @@
 | [[subscribe]] | Subscribes one or multiple devices to one or multiple notification channels. |
 | [[unsubscribe]] | Unsubscribes one or multiple devices to one or multiple notification channels. |
 | [[broadcast]] | Sends a notification to all registered and active devices. If one or multiple channels are specified, only devices subscribed to those channels will receive notifications. |
+| [[devices]] | Get a paginated result set of all devices registered to the app. |
 | [[device details]] | Get details about a particular device. |
 | [[replace device channel subscriptions]] | Replace the channel subscriptions with a new set of channels. This will remove all previous subscriptions of the device. |
 | [[append device channel subscriptions]] | Append the channel subscriptions with a set of new channels. |
+| [[channels]] | Get a paginated result set of all devices registered to the app. |
 | [[channel details]] | Get details about this channel. |
 | [[delete channel]] | Unsubscribe all devices and delete this channel. |
