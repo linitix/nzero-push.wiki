@@ -22,6 +22,7 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 | info | String | A JSON dictionary of extra data to send with the notification |
 | content_available | Boolean | The presence of this parameter will cause the notification to include the `content_available` key in it's aps payload. The only valid truthy value is 'true'. This is used to implement background fetch. |
 | channel | String / Array | Name of the broadcast channel(s) to notify. |
+| category | String | A string matching the identifier of a registered interactive notification type. |
 
 #### <a id="alert_json">Alert JSON</a>
 
