@@ -9,6 +9,12 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 | title | String | The text of the notification to be displayed |
 | body | String | The body of the notification |
 
+### Android GCM
+
+| name | type | description |
+|------|------|-------------|
+| data | JSON | The payload delivered to the app. |
+
 ## Optional parameters
 
 ### iOS and Mac
