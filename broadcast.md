@@ -49,6 +49,15 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 | expiry | Integer | A UNIX epoch date expressed in seconds (UTC) that identifies when the notification is no longer valid and can be discarded. |
 | channel | String / Array | Name of the broadcast channel(s) to notify. |
 
+### Android GCM
+
+| name | type | description |
+|------|------|-------------|
+| collapse_key | String | This parameter specifies an arbitrary string (such as "Updates Available") that is used to collapse a group of like messages when the device is offline, so that only the last message gets sent to the client. This is intended to avoid sending too many messages to the phone when it comes back online. Note that since there is no guarantee of the order in which messages get sent, the "last" message may not actually be the last message sent by the application server. Messages with collapse keys are also called send-to-sync messages. **Note**: GCM allows a maximum of 4 different collapse keys to be used by the GCM server at any given time. In other words, the GCM server can simultaneously store 4 different send-to-sync messages per device, each with a different collapse key. If you exceed this number GCM will only keep 4 collapse keys, with no guarantees about which ones they will be. |
+| delay_while_idle | Boolean | This parameter indicates that the message should not be sent immediately if the device is idle. The server will wait for the device to become active, and then only the last message for each collapse_key value will be sent. The default value is false. |
+| time_to_live | Integer | This parameter specifies how long (in seconds) the message should be kept on GCM storage if the device is offline. Optional (default time-to-live is 4 weeks, and must be set as a JSON number). |
+| channel | String / Array | Name of the broadcast channel(s) to notify. |
+
 ## Examples
 
 ```javascript
@@ -176,6 +185,71 @@ var requiredParameters = {
 };
 var optionalParameters = {
     label: "Read more ...",
+    channel: [ "channel-1", "channel-2", "channel-3" ]
+};
+
+zeroPush.broadcast(
+    platform,
+    requiredParameters,
+    optionalParameters,
+    function (err, response) {
+        if (err) return console.error(err);
+        console.log(response);
+    }
+);
+```
+
+mmmmmmmmmmmmmmmmmmmmmmmmm
+
+
+###### Broadcast all active iOS and Mac devices
+
+```javascript
+var platform = "ios-mac";
+var optionalParameters = {
+    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+    alert: "A message here!"
+};
+
+zeroPush.broadcast(
+    platform,
+    requiredParameters,
+    optionalParameters,
+    function (err, response) {
+        if (err) return console.error(err);
+        console.log(response);
+    }
+);
+```
+
+###### Broadcast all active iOS and Mac devices in a channel
+
+```javascript
+var platform = "ios-mac";
+var optionalParameters = {
+    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+    alert: "A message here!",
+    channel: "channel"
+};
+
+zeroPush.broadcast(
+    platform,
+    requiredParameters,
+    optionalParameters,
+    function (err, response) {
+        if (err) return console.error(err);
+        console.log(response);
+    }
+);
+```
+
+###### Broadcast all active iOS and Mac devices in multiple channels
+
+```javascript
+var platform = "ios-mac";
+var optionalParameters = {
+    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+    alert: "A message here!",
     channel: [ "channel-1", "channel-2", "channel-3" ]
 };
 
