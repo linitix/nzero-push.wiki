@@ -34,7 +34,7 @@
     * [[Examples|broadcast#examples]]
   * [[device details]]
     * [[Required parameters|device-details#required-parameters]]
-    * [[Examples|device-details#examples]]
+    * [[Example|device-details#example]]
   * [[replace device channel subscriptions]]
     * [[Required parameters|replace-device-channel-subscriptions#required-parameters]]
     * [[Examples|replace-device-channel-subscriptions#examples]]
