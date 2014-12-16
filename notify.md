@@ -16,6 +16,13 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 | title | String | The text of the notification to be displayed |
 | body | String | The body of the notification |
 
+### Android GCM
+
+| name | type | description |
+|------|------|-------------|
+| device_tokens | Array | An array of device tokens to notify |
+| data | JSON | The payload delivered to the app |
+
 ## Optional parameters
 
 ### iOS and Mac
@@ -44,9 +51,19 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 
 | name | type | description |
 |------|------|-------------|
-| url_args | Array | Array of values to substitute placeholders of `urlFormatString` defined in `website.json`.
-| label | String | The label of the action button, if the user sets the notifications to appear as alerts. This label should be succinct, such as “Details” or “Read more”. If omitted, the default value is “Show”.
-| expiry | Integer | A UNIX epoch date expressed in seconds (UTC) that identifies when the notification is no longer valid and can be discarded.
+| url_args | Array | Array of values to substitute placeholders of `urlFormatString` defined in `website.json`. |
+| label | String | The label of the action button, if the user sets the notifications to appear as alerts. This label should be succinct, such as “Details” or “Read more”. If omitted, the default value is “Show”. |
+| expiry | Integer | A UNIX epoch date expressed in seconds (UTC) that identifies when the notification is no longer valid and can be discarded. |
+
+### Android GCM
+
+| name | type | description |
+|------|------|-------------|
+| collapse_key | String | This parameter specifies an arbitrary string (such as "Updates Available") that is used to collapse a group of like messages when the device is offline, so that only the last message gets sent to the client. This is intended to avoid sending too many messages to the phone when it comes back online. Note that since there is no guarantee of the order in which messages get sent, the "last" message may not actually be the last message sent by the application server. Messages with collapse keys are also called send-to-sync messages.
+
+Note: GCM allows a maximum of 4 different collapse keys to be used by the GCM server at any given time. In other words, the GCM server can simultaneously store 4 different send-to-sync messages per device, each with a different collapse key. If you exceed this number GCM will only keep 4 collapse keys, with no guarantees about which ones they will be. |
+| delay_while_idle | Boolean | This parameter indicates that the message should not be sent immediately if the device is idle. The server will wait for the device to become active, and then only the last message for each collapse_key value will be sent. The default value is false. |
+| time_to_live | Integer | This parameter specifies how long (in seconds) the message should be kept on GCM storage if the device is offline. Optional (default time-to-live is 4 weeks, and must be set as a JSON number). |
 
 ## Examples
 
