@@ -6,6 +6,8 @@
     * [[iOS & Mac optional parameters|notify#ios-and-mac-1]]
     * [[Safari required parameters|notify#safari]]
     * [[Safari optional parameters|notify#safari-1]]
+    * [[Android GCM required parameters|notify#android-gcm]]
+    * [[Android GCM optional parameters|notify#android-gcm-1]]
     * [[Examples|notify#examples]]
   * [[register]]
     * [[Required parameters|register#required-parameters]]
