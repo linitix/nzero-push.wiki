@@ -1,7 +1,5 @@
 * [[Home]]
-
 * [[Installation]]
-
 * [[How-To-Use]]
   * [[notify]]
     * [[iOS & Mac required parameters|notify#ios-and-mac]]
