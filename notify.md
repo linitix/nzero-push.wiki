@@ -59,9 +59,7 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 
 | name | type | description |
 |------|------|-------------|
-| collapse_key | String | This parameter specifies an arbitrary string (such as "Updates Available") that is used to collapse a group of like messages when the device is offline, so that only the last message gets sent to the client. This is intended to avoid sending too many messages to the phone when it comes back online. Note that since there is no guarantee of the order in which messages get sent, the "last" message may not actually be the last message sent by the application server. Messages with collapse keys are also called send-to-sync messages.
-
-Note: GCM allows a maximum of 4 different collapse keys to be used by the GCM server at any given time. In other words, the GCM server can simultaneously store 4 different send-to-sync messages per device, each with a different collapse key. If you exceed this number GCM will only keep 4 collapse keys, with no guarantees about which ones they will be. |
+| collapse_key | String | This parameter specifies an arbitrary string (such as "Updates Available") that is used to collapse a group of like messages when the device is offline, so that only the last message gets sent to the client. This is intended to avoid sending too many messages to the phone when it comes back online. Note that since there is no guarantee of the order in which messages get sent, the "last" message may not actually be the last message sent by the application server. Messages with collapse keys are also called send-to-sync messages. **Note**: GCM allows a maximum of 4 different collapse keys to be used by the GCM server at any given time. In other words, the GCM server can simultaneously store 4 different send-to-sync messages per device, each with a different collapse key. If you exceed this number GCM will only keep 4 collapse keys, with no guarantees about which ones they will be. |
 | delay_while_idle | Boolean | This parameter indicates that the message should not be sent immediately if the device is idle. The server will wait for the device to become active, and then only the last message for each collapse_key value will be sent. The default value is false. |
 | time_to_live | Integer | This parameter specifies how long (in seconds) the message should be kept on GCM storage if the device is offline. Optional (default time-to-live is 4 weeks, and must be set as a JSON number). |
 
@@ -107,6 +105,34 @@ var requiredParameters = {
 };
 var optionalParameters = {
     label: "Read more ..."
+};
+
+zeroPush.notify(
+    platform,
+    requiredParameters,
+    optionalParameters,
+    function (err, response) {
+        if (err) return console.error(err);
+        console.log(response);
+    }
+);
+```
+
+###### Notify Android devices
+
+```javascript
+var platform = "android";
+var requiredParameters = {
+    device_tokens: [ "device-token-1", "device-token-2" ],
+    data: {
+        message: "Visit GitHub!",
+        url: "https://github.com",
+        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
+    }
+};
+var optionalParameters = {
+    collapse_key: "Welcome",
+    time_to_live: 125
 };
 
 zeroPush.notify(
