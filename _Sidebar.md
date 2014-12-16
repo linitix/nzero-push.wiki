@@ -31,6 +31,8 @@
     * [[iOS & Mac optional parameters|broadcast#ios-and-mac-1]]
     * [[Safari required parameters|broadcast#safari]]
     * [[Safari optional parameters|broadcast#safari-1]]
+    * [[Android GCM required parameters|broadcast#android-gcm]]
+    * [[Android GCM optional parameters|broadcast#android-gcm-1]]
     * [[Examples|broadcast#examples]]
   * [[devices]]
     * [[Optional parameters|devices#optional-parameters]]
