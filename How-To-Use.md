@@ -1,3 +1,5 @@
+**IMPORTANT** : Before using this module, you need to create an application on your ZeroPush account.
+
 | Endpoint | Description |
 |----------|-------------|
 | [[notify]] | Sends a notification to a list of device tokens. |
