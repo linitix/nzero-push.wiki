@@ -199,16 +199,20 @@ zeroPush.broadcast(
 );
 ```
 
-mmmmmmmmmmmmmmmmmmmmmmmmm
-
-
-###### Broadcast all active iOS and Mac devices
+###### Broadcast all active Android devices
 
 ```javascript
-var platform = "ios-mac";
+var platform = "android";
+var requiredParameters = {
+    data: {
+        message: "Visit GitHub!",
+        url: "https://github.com",
+        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
+    }
+};
 var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!"
+    collapse_key: "Welcome",
+    time_to_live: 125
 };
 
 zeroPush.broadcast(
@@ -222,14 +226,21 @@ zeroPush.broadcast(
 );
 ```
 
-###### Broadcast all active iOS and Mac devices in a channel
+###### Broadcast all active Android devices in a channel
 
 ```javascript
-var platform = "ios-mac";
+var platform = "android";
+var requiredParameters = {
+    data: {
+        message: "Visit GitHub!",
+        url: "https://github.com",
+        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
+    }
+};
 var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!",
-    channel: "channel"
+    collapse_key: "Welcome",
+    time_to_live: 125,
+    channel: "channel9"
 };
 
 zeroPush.broadcast(
@@ -243,13 +254,20 @@ zeroPush.broadcast(
 );
 ```
 
-###### Broadcast all active iOS and Mac devices in multiple channels
+###### Broadcast all active Android devices in multiple channels
 
 ```javascript
-var platform = "ios-mac";
+var platform = "android";
+var requiredParameters = {
+    data: {
+        message: "Visit GitHub!",
+        url: "https://github.com",
+        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
+    }
+};
 var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!",
+    collapse_key: "Welcome",
+    time_to_live: 125,
     channel: [ "channel-1", "channel-2", "channel-3" ]
 };
 
