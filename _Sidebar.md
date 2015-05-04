@@ -21,6 +21,7 @@
     * [[Examples|inactive_tokens#examples]]
   * [[set_badge]]
     * [[Required parameters|set_badge#required-parameters]]
+    * [[Optional parameters|set_badge#optional-parameters]]
     * [[Examples|set_badge#examples]]
   * [[broadcast]]
     * [[iOS & Mac optional parameters|broadcast#ios-and-mac-1]]
