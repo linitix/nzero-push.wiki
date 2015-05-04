@@ -21,7 +21,7 @@ var zeroPush = new ZeroPush("your-auth-token");
 ```javascript
 var deviceTokens = [ "token" ];
 
-zeroPush.register(deviceTokens,function(err, response) {
+zeroPush.unregister(deviceTokens,function(err, response) {
   if (err)
     return console.error(err);
 
@@ -35,7 +35,7 @@ zeroPush.register(deviceTokens,function(err, response) {
 ```javascript
 var devicesTokens = [ "token1", "token2", "token3" ];
 
-zeroPush.register(deviceTokens,function(err, response) {
+zeroPush.unregister(deviceTokens,function(err, response) {
   if (err)
     return console.error(err);
 
