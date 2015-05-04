@@ -74,74 +74,56 @@ var zeroPush = new ZeroPush("your-auth-token");
 ###### Notify iOS and Mac devices
 
 ```javascript
-var platform = "ios-mac";
-var requiredParameters = {
-    device_tokens: [ "device-token-1", "device-token-2" ]
-};
-var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!"
+var platform = "ios_macos";
+var deviceTokens = [ "device-token-1", "device-token-2" ];
+var notification = {
+  sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+  alert: "A message here!"
 };
 
-zeroPush.notify(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.notify(platform, deviceTokens, notification, function (err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
 
 ###### Notify Safari
 
 ```javascript
 var platform = "safari";
-var requiredParameters = {
-    device_tokens: [ "device-token-1", "device-token-2" ],
-    title: "Nice notification!",
-    body: "This is my very nice message about this notification!"
-};
-var optionalParameters = {
-    label: "Read more ..."
+var deviceTokens = [ "device-token-1", "device-token-2" ];
+var notification = {
+  title: "Nice notification!",
+  body: "This is my very nice message about this notification!"
 };
 
-zeroPush.notify(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.notify(platform, deviceTokens, notification, function (err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
 
 ###### Notify Android devices
 
 ```javascript
 var platform = "android";
-var requiredParameters = {
-    device_tokens: [ "device-token-1", "device-token-2" ],
-    data: {
-        message: "Visit GitHub!",
-        url: "https://github.com",
-        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
-    }
-};
-var optionalParameters = {
-    collapse_key: "Welcome",
-    time_to_live: 125
+var deviceTokens = [ "device-token-1", "device-token-2" ];
+var notification = {
+  data: {
+    message: "Visit GitHub!",
+    url: "https://github.com",
+    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
+  }
 };
 
-zeroPush.notify(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.notify(platform, deviceTokens, notification, function (err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
