@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#channels_index).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/channels)
 
 ## Optional parameters
 
@@ -16,12 +18,10 @@ var zeroPush = new ZeroPush("your-auth-token");
 var page = 1;
 var channelsPerPage = 5;
 
-zeroPush.retrieveSetOfChannels(
-    page,
-    channelsPerPage,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.channels(page, channelsPerPage, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
