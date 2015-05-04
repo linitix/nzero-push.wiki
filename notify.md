@@ -1,6 +1,6 @@
 For more information:
 
-* [v1.5](https://zeropush.readme.io/v1.5/docs/notify).
+* [v1.5](https://zeropush.readme.io/v1.5/docs/notify)
 
 ## Required parameters
 
