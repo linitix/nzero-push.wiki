@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#devices_show).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/devices-show)
 
 ## Required Parameters
 
@@ -14,11 +16,10 @@ var ZeroPush = require("nzero-push");
 var zeroPush = new ZeroPush("your-auth-token");
 var deviceToken = "token";
 
-zeroPush.retrieveDeviceDetails(
-    deviceToken,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.device(deviceToken, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
