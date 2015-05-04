@@ -1,11 +1,18 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#set_badge).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/set_badge)
 
 ## Required parameters
 
 | name | type | description |
 |------|------|-------------|
-| device_token | String / Array | Device token(s) to set badge on. |
-| badge | Number | The badge number to set. |
+| device_tokens | Array | Device token(s) to set badge on. |
+
+## Optional parameters
+
+| name | type | description |
+|------|------|-------------|
+| badge | Integer | The badge number to set. |
 
 ## Examples
 
@@ -18,33 +25,27 @@ var zeroPush = new ZeroPush("your-auth-token");
 ###### One device token
 
 ```javascript
-var requiredParams = {
-    device_token: "token",
-    badge: 1
-};
+var device_tokens = [ "token" ];
+var badge: 1;
 
-zeroPush.setBadge(
-    requiredParams,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.setBadge(device_tokens, badge, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
 
 ###### Multiple device tokens
 
 ```javascript
-var requiredParams = {
-    device_token: [ "token1", "token2", "token3" ],
-    badge: 1
-};
+var device_tokens = [ "token1", "token2", "token3" ];
+var badge: "+1";
 
-zeroPush.setBadge(
-    requiredParams,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.setBadge(device_tokens, badge, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
