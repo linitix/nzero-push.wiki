@@ -26,7 +26,7 @@ var zeroPush = new ZeroPush("your-auth-token");
 
 ```javascript
 var device_tokens = [ "token" ];
-var badge: 1;
+var badge = 1;
 
 zeroPush.setBadge(device_tokens, badge, function(err, response) {
   if (err)
@@ -40,7 +40,7 @@ zeroPush.setBadge(device_tokens, badge, function(err, response) {
 
 ```javascript
 var device_tokens = [ "token1", "token2", "token3" ];
-var badge: "+1";
+var badge = "+1";
 
 zeroPush.setBadge(device_tokens, badge, function(err, response) {
   if (err)
