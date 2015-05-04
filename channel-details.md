@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#channels_show).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/channelschannel_name)
 
 ## Required Parameters
 
@@ -14,11 +16,10 @@ var ZeroPush = require("nzero-push");
 var zeroPush = new ZeroPush("your-auth-token");
 var channelName = "channel9";
 
-zeroPush.retrieveChannelDetails(
-    channelName,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.channel(channelName, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
