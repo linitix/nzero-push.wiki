@@ -1,10 +1,12 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#devices_update_put).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/devices-update-put)
 
 ## Required Parameters
 
 | name | type | description |
 |------|------|-------------|
-| device_token | String | The token of the device. |
+| device_tokens | Array | Device token(s). |
 | channel_list | Array | List of channels |
 
 ## Example
@@ -13,15 +15,13 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 var ZeroPush = require("nzero-push");
 
 var zeroPush = new ZeroPush("your-auth-token");
-var deviceToken = "token";
-var channelList = [ "channel9", "korben" ];
+var deviceTokens = [ "token"] ;
+var channelList = [ "channel9" ];
 
-zeroPush.replaceDeviceChannelSubscriptions(
-    deviceToken,
-    channelList,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.replaceChannelSubscriptionsForDevices(deviceTokens, channelList, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
