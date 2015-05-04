@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#broadcast).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/broadcast)
 
 ## Required parameters
 
@@ -16,6 +18,10 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 | data | JSON | The payload delivered to the app. |
 
 ## Optional parameters
+
+| name | type | description |
+|------|------|-------------|
+| channel | String | The optional name of the channel to broadcast. |
 
 ### iOS and Mac
 
@@ -69,215 +75,32 @@ var zeroPush = new ZeroPush("your-auth-token");
 ###### Broadcast all active iOS and Mac devices
 
 ```javascript
-var platform = "ios-mac";
-var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!"
+var notification = {
+  sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+  alert: "A message here!"
 };
 
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.broadcast(notification, function (err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
 
 ###### Broadcast all active iOS and Mac devices in a channel
 
 ```javascript
-var platform = "ios-mac";
-var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!",
-    channel: "channel"
+var channel = "channel";
+var notification = {
+  sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
+  alert: "A message here!"
 };
 
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
+zeroPush.broadcast(channel, notification, function (err, response) {
+  if (err)
+    return console.error(err);
 
-###### Broadcast all active iOS and Mac devices in multiple channels
-
-```javascript
-var platform = "ios-mac";
-var optionalParameters = {
-    sound: "Yahoooo!", // a sound called Yahoooo! must be in your application or the default sound will be played
-    alert: "A message here!",
-    channel: [ "channel-1", "channel-2", "channel-3" ]
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Safari devices
-
-```javascript
-var platform = "safari";
-var requiredParameters = {
-    title: "Nice notification!",
-    body: "This is my very nice message about this notification!"
-};
-var optionalParameters = {
-    label: "Read more ..."
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Safari devices in a channel
-
-```javascript
-var platform = "safari";
-var requiredParameters = {
-    title: "Nice notification!",
-    body: "This is my very nice message about this notification!"
-};
-var optionalParameters = {
-    label: "Read more ...",
-    channel: "channel"
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Safari devices in multiple channels
-
-```javascript
-var platform = "safari";
-var requiredParameters = {
-    title: "Nice notification!",
-    body: "This is my very nice message about this notification!"
-};
-var optionalParameters = {
-    label: "Read more ...",
-    channel: [ "channel-1", "channel-2", "channel-3" ]
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Android devices
-
-```javascript
-var platform = "android";
-var requiredParameters = {
-    data: {
-        message: "Visit GitHub!",
-        url: "https://github.com",
-        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
-    }
-};
-var optionalParameters = {
-    collapse_key: "Welcome",
-    time_to_live: 125
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Android devices in a channel
-
-```javascript
-var platform = "android";
-var requiredParameters = {
-    data: {
-        message: "Visit GitHub!",
-        url: "https://github.com",
-        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
-    }
-};
-var optionalParameters = {
-    collapse_key: "Welcome",
-    time_to_live: 125,
-    channel: "channel9"
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
-```
-
-###### Broadcast all active Android devices in multiple channels
-
-```javascript
-var platform = "android";
-var requiredParameters = {
-    data: {
-        message: "Visit GitHub!",
-        url: "https://github.com",
-        sound: "Yahoooo!", // a sound called Yahoooo! must be in your application
-    }
-};
-var optionalParameters = {
-    collapse_key: "Welcome",
-    time_to_live: 125,
-    channel: [ "channel-1", "channel-2", "channel-3" ]
-};
-
-zeroPush.broadcast(
-    platform,
-    requiredParameters,
-    optionalParameters,
-    function (err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+  console.log(response);
+});
 ```
