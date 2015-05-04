@@ -17,6 +17,7 @@
     * [[Required parameters|unregister#required-parameters]]
     * [[Examples|unregister#examples]]
   * [[inactive_tokens]]
+    * [[Optional parameters|inactive_tokens#optional-parameters]]
     * [[Examples|inactive_tokens#examples]]
   * [[set_badge]]
     * [[Required parameters|set_badge#required-parameters]]
