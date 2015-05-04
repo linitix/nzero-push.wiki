@@ -1,10 +1,12 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#channels_destroy).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/channelschannel_name-1)
 
 ## Required Parameters
 
 | name | type | description |
 |------|------|-------------|
-| channel_name | String | The name of channel to query. |
+| channels | Array | Channel names |
 
 ## Example
 
@@ -12,13 +14,12 @@ For more information about the [API](https://zeropush.com/documentation/api_refe
 var ZeroPush = require("nzero-push");
 
 var zeroPush = new ZeroPush("your-auth-token");
-var channelName = "channel9";
+var channels = [ "channel9", "korben" ];
 
-zeroPush.deleteChannel(
-    channelName,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.deleteChannels(channels, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
