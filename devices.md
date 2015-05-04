@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#devices_index).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/devices)
 
 ## Optional parameters
 
@@ -16,12 +18,10 @@ var zeroPush = new ZeroPush("your-auth-token");
 var page = 1;
 var devicesPerPage = 5;
 
-zeroPush.retrieveSetOfRegisteredDevices(
-    page,
-    devicesPerPage,
-    function(err, response) {
-        if (err) return console.error(err);
-        console.log(response);
-    }
-);
+zeroPush.devices(page, devicesPerPage, function(err, response) {
+  if (err)
+    return console.error(err);
+
+  console.log(response);
+});
 ```
