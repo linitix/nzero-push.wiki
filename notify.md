@@ -1,4 +1,6 @@
-For more information about the [API](https://zeropush.com/documentation/api_reference#notify).
+For more information:
+
+* [v1.5](https://zeropush.readme.io/v1.5/docs/notify).
 
 ## Required parameters
 
